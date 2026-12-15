@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soliva · Privacy and terms of use</title>
+<style>
+  :root[data-theme=light]{color-scheme:light} :root[data-theme=dark]{color-scheme:dark}
+  :root { color-scheme: light dark; --fg:#1c1c1e; --sub:#6e6e73; --bg:#f5f5f7; --card:#ffffff; --line:#e3e3e8; --acc:#0a7aff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f2f2f7; --sub:#a1a1a6; --bg:#1c1c1e; --card:#2c2c2e; --line:#3a3a3c; --acc:#409cff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 21px; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { color: var(--fg); }
+  .sub { color: var(--sub); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
+  .tldr li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--sub); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; }
+  td:first-child { font-weight: 600; width: 22%; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:20px; background:rgba(52,199,89,.16); color:#1f8f43; font-weight:600; white-space:nowrap; }
+  .tag.out { background:rgba(10,122,255,.14); color:var(--acc); }
+  @media (prefers-color-scheme: dark) { .tag { color:#4cd964; } }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; background: rgba(127,127,127,.14); padding: 1px 5px; border-radius: 5px; }
+  a { color: var(--acc); }
+  nav a { margin-right: 14px; }
+  .note { color: var(--sub); font-size: 13.5px; }
+  details summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy and terms of use</h1>
+<p class="sub">Soliva, version 0.2 · Last updated: 15 December 2026 · <a href="privacidad.html">Español</a></p>
+<p class="note">This is a translation. If it differs from the Spanish version, the Spanish version prevails.</p>
+<nav><a href="#summary">Summary</a><a href="#data">Where each piece of data goes</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a><a href="#licenses">Licenses</a></nav>
+
+<div class="card tldr" id="summary">
+<h3 style="margin-top:0">In short</h3>
+<ul>
+<li>Soliva runs on your PC. <b>It has no accounts, no servers of its own, no ads and no usage statistics.</b> Its author receives none of your data through the program.</li>
+<li>Your settings, tasks, events and shortcuts are stored <b>only on your PC</b>, in <code>%APPDATA%\Soliva</code>.</li>
+<li>Only the data strictly needed for the features that use the internet leaves your PC: <b>Weather</b> (to MET Norway), <b>Stocks</b> (to Twelve Data, with your own key), <b>the AI assistant</b> (to the service you connect, with your own key) and <b>icons for website shortcuts</b>. Stocks and AI stay off until you set them up.</li>
+<li>Before your first question to the AI, Soliva tells you exactly what is sent and you must accept it. <b>Nothing is sent to the AI unless you press send.</b></li>
+<li>The keys you paste are stored <b>encrypted</b> with Windows data protection: only your Windows user can decrypt them.</li>
+<li>Soliva watches a few keys for its shortcuts (Windows key, Alt+Tab…), but <b>it does not store or send what you type</b>.</li>
+</ul>
+</div>
+
+<h2 id="data">Where each piece of data goes</h2>
+<p>This table lists everything Soliva stores or sends. <span class="tag">Stays on your PC</span> means it never leaves your computer. <span class="tag out">Leaves your PC</span> says who receives it, when and why.</p>
+
+<div class="card">
+<table>
+<tr><th>Feature</th><th>What data</th><th>Where it goes</th></tr>
+<tr><td>Settings</td><td>Preferences, Dock and Apps items, widgets and their position, shortcuts, folder colors, modes (Study, Work…).</td><td><span class="tag">Stays on your PC</span><br>Text files in <code>%APPDATA%\Soliva</code>.</td></tr>
+<tr><td>Tasks, events and Capsule</td><td>What you write in the Tasks widget, calendar events, timers, alarms and files you keep at hand in the Capsule.</td><td><span class="tag">Stays on your PC</span><br><code>tareas.txt</code>, <code>eventos.txt</code> and <code>isla.txt</code> in <code>%APPDATA%\Soliva</code>.</td></tr>
+<tr><td>Service keys</td><td>Your Twelve Data key and your AI service key, if you add or connect them.</td><td><span class="tag">Stays on your PC</span>, encrypted with Windows data protection (DPAPI) in <code>%APPDATA%\Soliva\ia_*.clave</code>. It never appears in the technical log.<br><span class="tag out">Leaves your PC</span> only towards its own service, each time it is used, in the header of the encrypted (HTTPS) connection.</td></tr>
+<tr><td>Weather</td><td>The city you choose is looked up <b>offline</b>, in a list included in Soliva (GeoNames). What is sent is that city's coordinates rounded to about 1 km (2 decimals) and, if known, its altitude.</td><td><span class="tag out">Leaves your PC</span> to <b>MET Norway</b> (Norwegian Meteorological Institute, <code>api.met.no</code>, in the European Economic Area) while the Weather widget is on your desktop. As with any internet connection, they see your IP address. Requests identify themselves as <code>Soliva/0.2 solivasoporte@outlook.es</code>, which identifies the program, not you. The forecast is cached on your PC (<code>tiempo_met.txt</code>) to avoid repeated requests.</td></tr>
+<tr><td>Stocks</td><td>The symbols you follow (for example AAPL), your Twelve Data key and, when you search for a stock, the name you type.</td><td><span class="tag out">Leaves your PC</span> to <b>Twelve Data</b> (Twelve Data Pte. Ltd., Singapore; <code>api.twelvedata.com</code>), with your own free account and under its terms. They see your IP and your key. It only works if you add a key.</td></tr>
+<tr><td>AI assistant</td><td>Only when you press "Ask" or "Send" in the search box: your question, the earlier messages of that conversation (the last 14 at most), today's date and Soliva's language, plus fixed instructions for the AI (answer briefly and in your language). <b>Nothing else from your PC is added</b>: no files, windows, clipboard, screenshots, or your user or computer name. To pick a model, Soliva also asks the service for its list of models.</td><td><span class="tag out">Leaves your PC</span> directly to the service you connect (OpenRouter, Groq or another one you set: OpenAI, Anthropic, Google…), with your key and under its terms, and from there to the provider of the model that answers. They may keep it under their policies, including outside the EU (for example in the USA). With OpenRouter you can turn on "Only providers that don't keep your questions" in Settings, and in your OpenRouter account you can block providers that train on your data. The conversation lives only in Soliva's memory: it is never written to disk, it is cleared with "New conversation" or when Soliva closes, and it starts over after 30 minutes without use.</td></tr>
+<tr><td>Connect with OpenRouter</td><td>Pressing "Connect with OpenRouter" opens its website in your browser so you can sign in or create your account. OpenRouter returns a key to Soliva through a one-time local connection on your own PC.</td><td><span class="tag out">Leaves your PC</span> to <b>OpenRouter</b> (OpenRouter, Inc., USA), only when you press it. The key is stored encrypted on your PC and deleted with "Disconnect".</td></tr>
+<tr><td>Website shortcuts</td><td>The web address of the shortcut you create.</td><td><span class="tag">Stays on your PC</span> (<code>atajos.txt</code>). To show its icon, Soliva downloads it once from that same website and, if it has no good one, from <b>Google</b>'s icon service (which receives only the site name, for example <code>youtube.com</code>). Both see your IP, as if you visited the site.</td></tr>
+<tr><td>Web searches</td><td>If you pick "Search on Google" or "Search on YouTube" in the search box.</td><td><span class="tag out">Leaves your PC</span> only if you choose it: your browser opens with that search, as if you typed it there.</td></tr>
+<tr><td>Notifications</td><td>The notifications Windows already keeps from your apps.</td><td><span class="tag">Stays on your PC</span>. Soliva reads them from Windows to show them in its own style and does not copy them anywhere else.</td></tr>
+<tr><td>Music</td><td>Title, artist and state of what is playing, as reported by Windows.</td><td><span class="tag">Stays on your PC</span>. Only shown in the widget and in the Capsule.</td></tr>
+<tr><td>Keyboard</td><td>Soliva only reacts to its shortcuts: Windows key, Win+S, Win+Space, Alt+Tab, Ctrl+Alt+Tab and Ctrl+Alt+Q. While the search box or the window switcher is open, also to the keys you type in them.</td><td><span class="tag">Stays on your PC</span>. Nothing you type is stored or sent, except what you decide to ask the AI.</td></tr>
+<tr><td>Windows and screen</td><td>Thumbnails of your windows (Alt+Tab switcher and Dock preview) and a blurred image of the screen as the search box background.</td><td><span class="tag">Stays on your PC</span>, in memory only. Never saved to disk or sent, and gone when Soliva closes.</td></tr>
+<tr><td>File search</td><td>Names and paths of files in your personal folders, to find them from the search box.</td><td><span class="tag">Stays on your PC</span>, in memory.</td></tr>
+<tr><td>Technical log</td><td>Operating notes (start-ups, timings, errors). Soliva removes your user folder, user name and computer name from it, and does not record window titles, songs, file paths or keys.</td><td><span class="tag">Stays on your PC</span>: <code>soliva.log</code> next to <code>Soliva.exe</code> (or in <code>%APPDATA%\Soliva</code> in the Microsoft Store version). At most 512 KB, then it starts over. Never sent.</td></tr>
+<tr><td>Report a bug or send a suggestion</td><td>Only if you do it, from Settings &gt; About. A form opens in your browser with the Soliva version, Windows version and language; you choose the affected part and write the description. You see the full text before sending and nothing leaves until you press "Send". No files, logs, name or email are attached.</td><td><span class="tag out">Leaves your PC</span> only if you press "Send": the page is hosted on <b>GitHub Pages</b> (GitHub, Inc., USA) and the submission goes through <b>Web3Forms</b>, which forwards it to the support email. Both see your IP; Web3Forms keeps submissions and its technical log under its policy. The author receives only the form text. You can also use "Copy technical details" and write to the support email yourself.</td></tr>
+<tr><td>Support email</td><td>Whatever you write to <code>solivasoporte@outlook.es</code>.</td><td><span class="tag out">Leaves your PC</span> only if you write (the mailbox is run by Microsoft Outlook). Used to reply to you.</td></tr>
+</table>
+</div>
+<p class="note">If you install Soliva from the Microsoft Store, Microsoft may collect download and installation data under its own privacy policy. Soliva does not receive that data.</p>
+
+<h2 id="privacy">Privacy policy</h2>
+<h3>1. Who is responsible</h3>
+<p>Soliva is developed by <b>Erik Tejada García</b>, as an individual, in Spain. Contact: <a href="mailto:solivasoporte@outlook.es">solivasoporte@outlook.es</a>.</p>
+<p>Soliva sends no data to its author. The author only processes personal data when you write to the support email or send a report or suggestion through the form.</p>
+<h3>2. What data is processed and why</h3>
+<p>The table above has the details. In short:</p>
+<ul>
+<li><b>Data that stays on your PC</b> (settings, tasks, events, encrypted keys, technical log). Managed by the program on your computer, under your control. The author has no access to it.</li>
+<li><b>Data sent to external services</b> (Weather, Stocks, AI, website icons). Sent directly from your PC to that service, never through the author, and only to provide the feature you use. Each service handles it under its own policy: <a href="https://api.met.no/doc/TermsOfService">MET Norway</a>, <a href="https://twelvedata.com/privacy">Twelve Data</a>, <a href="https://openrouter.ai/privacy">OpenRouter</a>, <a href="https://policies.google.com/privacy">Google</a> or that of the AI service you choose. Stocks and AI require your own account with that service.</li>
+<li><b>Reports, suggestions and support emails.</b> What you write and, in the form, the Soliva version, Windows version and language, to fix bugs and improve the program. The legal basis is your own request or your consent when sending it. Web3Forms acts as the author's processor to forward the form (<a href="https://web3forms.com/privacy">its policy</a>).</li>
+</ul>
+<h3>3. How long</h3>
+<p>What is stored on your PC stays until you delete it or uninstall Soliva. Support emails, reports and suggestions are kept while the request lasts or the bug is fixed and, at most, one year after. What external services keep depends on their policies.</p>
+<h3>4. Your rights and how to control your data</h3>
+<ul>
+<li><b>Delete keys:</b> the AI key, with "Remove" or "Disconnect" in Settings &gt; Search and assistant. The Twelve Data key, by deleting <code>ia_twelvedata.clave</code> from <code>%APPDATA%\Soliva</code>.</li>
+<li><b>Turn off internet features:</b> remove the Weather or Stocks widgets, disconnect the AI and don't create website shortcuts.</li>
+<li><b>Delete everything:</b> close Soliva (Ctrl+Alt+Q) and delete the <code>%APPDATA%\Soliva</code> folder and the program folder (or uninstall it from Windows).</li>
+<li><b>Data held by the author</b> (emails, reports and suggestions): you can request access, correction, deletion, objection or restriction by writing to the same address. If you are not satisfied, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">aepd.es</a>) or to the authority of your country.</li>
+<li><b>Data held by external services:</b> exercise your rights with each service, on its website.</li>
+</ul>
+<h3>5. Children</h3>
+<p>Soliva does not ask for your age and is not aimed at children. The AI and Stocks features depend on accounts with external services that have their own minimum ages.</p>
+<h3>6. If Soliva moves to a company</h3>
+<p>Soliva is developed today by one person. In the future it may be developed, published or sold by a company or entity (for example, a company set up by the author). If that happens, that company will replace the author as owner of the program and as the party responsible for the little data the author holds (emails, reports and suggestions), which will keep being used only for the same purposes and with the same safeguards. You will be told beforehand on this page and, if the change is important, inside Soliva, and this policy and the terms will be updated with the company's details. If you don't agree, you can stop using Soliva and ask for your messages to be deleted.</p>
+<h3>7. Changes</h3>
+<p>If this policy changes, the date above will be updated and, when the change is important, you will be told inside Soliva.</p>
+
+<h2 id="terms">Terms of use</h2>
+<h3>1. What Soliva is</h3>
+<p>Soliva is a Windows program that adds a top bar, a Dock, widgets, a search box, a window switcher and other desktop improvements. It does not modify Windows system files.</p>
+<h3>2. License</h3>
+<p>You may download, install and use Soliva for free on your computers, for personal or professional use. You may not sell it, redistribute modified copies or pass it off as your own. All rights to the program, its name and its design belong to the author, except the third-party components listed under <a href="#licenses">Licenses</a>.</p>
+<h3>3. Third-party services</h3>
+<ul>
+<li><b>Weather:</b> data from MET Norway under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license, adapted by Soliva.</li>
+<li><b>Cities:</b> GeoNames list (<a href="https://www.geonames.org">geonames.org</a>), CC BY 4.0, included in the program.</li>
+<li><b>Stocks:</b> Twelve Data, with your own account. The free plan is for personal use, and you accept its <a href="https://twelvedata.com/terms">terms</a> when you create your key. Quotes may be delayed and <b>are not financial advice</b>.</li>
+<li><b>AI assistant:</b> a service of your choice, with your own key and under its terms. AI answers can contain mistakes, so check them before relying on them.</li>
+</ul>
+<p>Soliva is not affiliated with Apple, Microsoft, MET Norway, GeoNames, Twelve Data, Google, GitHub, Web3Forms or any AI service. Their names and trademarks belong to their owners.</p>
+<h3>4. Fair use</h3>
+<p>Don't use Soliva to get around those services' terms, for example by sharing your key or making mass requests, or to send abusive content through the report form.</p>
+<h3>5. Warranty and liability</h3>
+<p>Soliva is provided free of charge and "as is". Care is taken for it to work well, but it is not guaranteed to be bug-free or that external services will always be available. To the extent permitted by law, the author is not liable for indirect damages arising from the use of the program or for what external services do with the data you send them. Nothing here limits your statutory rights as a consumer.</p>
+<h3>6. Pro version</h3>
+<p>If a paid Pro version is offered in the future, it will have its own purchase terms (price, right of withdrawal and invoicing). What is free today will stay free.</p>
+<h3>7. Change of owner</h3>
+<p>The author may transfer Soliva and his position under these terms to a company or entity that continues the program (see section 6 of the privacy policy). The transfer does not reduce your rights: you will be told beforehand, these terms will be updated and the new owner will take on the commitments described here.</p>
+<h3>8. Changes and governing law</h3>
+<p>These terms may be updated; the date above shows the current version. They are governed by Spanish law. If you are a consumer, the laws of your country of residence also protect you.</p>
+
+<h2 id="licenses">Third-party software licenses</h2>
+<p>Soliva is written in Rust and includes these open-source components. Thanks to their authors.</p>
+<div class="card">
+<table>
+<tr><th>Component</th><th>License</th></tr>
+<tr><td>Rust standard library</td><td>MIT or Apache 2.0</td></tr>
+<tr><td>windows, windows-core, windows-result, windows-strings, windows-targets (Microsoft)</td><td>MIT or Apache 2.0</td></tr>
+<tr><td>ab_glyph, ab_glyph_rasterizer, owned_ttf_parser (Alex Butler)</td><td>Apache 2.0</td></tr>
+<tr><td>ttf-parser, bitflags, hashbrown, hashlink, smallvec, fallible-iterator, fallible-streaming-iterator</td><td>MIT or Apache 2.0</td></tr>
+<tr><td>foldhash</td><td>Zlib</td></tr>
+<tr><td>rusqlite, libsqlite3-sys</td><td>MIT</td></tr>
+<tr><td>SQLite</td><td>Public domain</td></tr>
+<tr><td>mingw-w64 runtime</td><td>ZPL 2.1 and public domain</td></tr>
+</table>
+</div>
+<p class="note">Apache 2.0 license text: <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>.</p>
+<details class="card"><summary><b>MIT license text</b></summary>
+<p class="note">Copyright (c) the authors of each component.<br>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</details>
+<details class="card"><summary><b>Zlib license text (foldhash)</b></summary>
+<p class="note">This software is provided 'as-is', without any express or implied warranty. In no event will the authors be held liable for any damages arising from the use of this software.<br>Permission is granted to anyone to use this software for any purpose, including commercial applications, and to alter it and redistribute it freely, subject to the following restrictions:<br>1. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required.<br>2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software.<br>3. This notice may not be removed or altered from any source distribution.</p>
+</details>
+<p class="note">Contact: <a href="mailto:solivasoporte@outlook.es">solivasoporte@outlook.es</a></p>
+</main>
+</body>
+</html>

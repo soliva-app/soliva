@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soliva · Informar de un error o enviar una sugerencia</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1c1c1e; --sub:#6e6e73; --bg:#f5f5f7; --card:#ffffff; --line:#e3e3e8; --acc:#0a7aff; --warn:#ff9f0a; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f2f2f7; --sub:#a1a1a6; --bg:#1c1c1e; --card:#2c2c2e; --line:#3a3a3c; --acc:#409cff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 36px 22px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--sub); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
+  label { display:block; font-weight:600; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  .hint { color: var(--sub); font-size: 13px; font-weight: 400; }
+  select, input[type=text], textarea { width:100%; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:9px 11px; }
+  textarea { min-height: 130px; resize: vertical; }
+  .seg { display:flex; gap:6px; }
+  .seg button { flex:1; }
+  button { font:inherit; border-radius:9px; padding:9px 16px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--card)); }
+  pre { white-space: pre-wrap; word-break: break-word; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; background: var(--bg); border:1px solid var(--line); border-radius: 9px; padding: 12px; margin: 8px 0 0; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center; }
+  .msg { margin-top: 12px; font-weight: 600; }
+  .ok { color: #1f8f43; } .err { color: #d70015; }
+  .hp { display:none; }
+  a { color: var(--acc); }
+  .check { display:flex; gap:8px; align-items:flex-start; font-weight:400; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="t_title">Informar de un error o enviar una sugerencia</h1>
+<p class="sub" id="t_sub">Nada se envía hasta que pulses «Enviar». Abajo ves exactamente lo que llegará.</p>
+
+<div class="card warn" id="t_warn">No escribas datos personales: ni tu nombre, correo, teléfono, DNI, contraseñas, rutas de tus carpetas ni contenido de tus archivos. Este formulario no permite responderte; si necesitas respuesta, escribe a <a href="mailto:solivasoporte@outlook.es">solivasoporte@outlook.es</a>.</div>
+
+<div class="card">
+  <label id="t_type">¿Qué quieres enviar?</label>
+  <div class="seg"><button type="button" id="b_error"></button><button type="button" id="b_sug"></button></div>
+
+  <div id="errfields">
+    <label for="area" id="t_area">¿En qué parte de Soliva?</label>
+    <select id="area"></select>
+    <label for="errmsg"><span id="t_errmsg">Mensaje o código de error</span> <span class="hint" id="t_opt">(opcional)</span></label>
+    <input type="text" id="errmsg" maxlength="200">
+  </div>
+
+  <label for="desc" id="t_desc">Descripción</label>
+  <textarea id="desc" maxlength="3000"></textarea>
+  <input type="checkbox" class="hp" id="botcheck" tabindex="-1" autocomplete="off">
+
+  <label class="check"><input type="checkbox" id="nopersonal"> <span id="t_check">He revisado el texto y no incluye datos personales.</span></label>
+</div>
+
+<div class="card">
+  <b id="t_preview">Esto es lo que se enviará</b>
+  <pre id="preview"></pre>
+  <div class="row">
+    <button class="primary" id="send" type="button"></button>
+    <button id="copy" type="button"></button>
+  </div>
+  <div class="msg" id="msg"></div>
+</div>
+<p class="sub" id="t_privacy"></p>
+</main>
+<script>
+// Clave de acceso de Web3Forms (la obtiene el autor en web3forms.com con solivasoporte@outlook.es).
+// Es pública por diseño: Web3Forms solo reenvía al correo asociado a esta clave.
+const WEB3FORMS_KEY = "PON_AQUI_LA_CLAVE_DE_WEB3FORMS";
+const MAX_PER_DAY = 3;
+
+const P = new URLSearchParams(location.hash.slice(1));
+const clean = (s, n) => String(s || "").replace(/[^0-9A-Za-z.\-_ ]/g, "").slice(0, n);
+const info = { v: clean(P.get("v"), 20), w: clean(P.get("w"), 20), l: clean(P.get("l"), 5) };
+let kind = P.get("t") === "sugerencia" ? "sugerencia" : "error";
+const EN = !(info.l === "es" || (!info.l && (navigator.language || "").startsWith("es")));
+
+const T = EN ? {
+  title: "Report a bug or send a suggestion", sub: "Nothing is sent until you press \"Send\". Below you can see exactly what will arrive.",
+  warn: 'Don\'t write personal data: no name, email, phone, ID, passwords, folder paths or file contents. This form can\'t reply to you; if you need an answer, write to <a href="mailto:solivasoporte@outlook.es">solivasoporte@outlook.es</a>.',
+  type: "What do you want to send?", error: "A bug", sug: "A suggestion", area: "Which part of Soliva?", errmsg: "Error message or code", opt: "(optional)",
+  desc_e: "What happened and what did you expect? Steps to reproduce help a lot.", desc_s: "Your idea or suggestion", desc: "Description",
+  check: "I've reviewed the text and it contains no personal data.", preview: "This is what will be sent", send: "Send", copy: "Copy text",
+  sending: "Sending…", ok: "Sent. Thank you!", fail: "It couldn't be sent. You can copy the text and email it.", copied: "Copied.",
+  needdesc: "Write a description first.", needcheck: "Tick the box to confirm there's no personal data.", limit: "You've already sent " + MAX_PER_DAY + " today. Thanks! Try again tomorrow.",
+  nokey: "The form isn't active yet. Copy the text and email it to solivasoporte@outlook.es.",
+  privacy: 'Sent through Web3Forms, which forwards it to the support email. They see your IP address. Details in the <a href="privacy.html#data">privacy policy</a>.',
+  areas: ["Top bar", "Dock", "Widgets", "Apps", "Search and AI assistant", "Window switcher (Alt+Tab)", "Capsule", "Notifications", "Settings", "Installation or start-up", "Other"],
+  kindLabel: { error: "Bug", sugerencia: "Suggestion" }, lines: ["Type", "Soliva", "Windows", "Language", "Part", "Error"]
+} : {
+  title: "Informar de un error o enviar una sugerencia", sub: "Nada se envía hasta que pulses «Enviar». Abajo ves exactamente lo que llegará.",
+  warn: 'No escribas datos personales: ni tu nombre, correo, teléfono, DNI, contraseñas, rutas de tus carpetas ni contenido de tus archivos. Este formulario no permite responderte; si necesitas respuesta, escribe a <a href="mailto:solivasoporte@outlook.es">solivasoporte@outlook.es</a>.',
+  type: "¿Qué quieres enviar?", error: "Un error", sug: "Una sugerencia", area: "¿En qué parte de Soliva?", errmsg: "Mensaje o código de error", opt: "(opcional)",
+  desc_e: "¿Qué ha pasado y qué esperabas? Los pasos para repetirlo ayudan mucho.", desc_s: "Tu idea o sugerencia", desc: "Descripción",
+  check: "He revisado el texto y no incluye datos personales.", preview: "Esto es lo que se enviará", send: "Enviar", copy: "Copiar texto",
+  sending: "Enviando…", ok: "Enviado. ¡Gracias!", fail: "No se ha podido enviar. Puedes copiar el texto y mandarlo por correo.", copied: "Copiado.",
+  needdesc: "Escribe primero una descripción.", needcheck: "Marca la casilla para confirmar que no hay datos personales.", limit: "Ya has enviado " + MAX_PER_DAY + " hoy. ¡Gracias! Prueba mañana.",
+  nokey: "El formulario aún no está activo. Copia el texto y mándalo a solivasoporte@outlook.es.",
+  privacy: 'Se envía a través de Web3Forms, que lo reenvía al correo de soporte. Ven tu dirección IP. Detalles en la <a href="privacidad.html#datos">política de privacidad</a>.',
+  areas: ["Barra superior", "Dock", "Widgets", "Aplicaciones", "Búsqueda y asistente de IA", "Selector de ventanas (Alt+Tab)", "Cápsula", "Notificaciones", "Ajustes", "Instalación o arranque", "Otra"],
+  kindLabel: { error: "Error", sugerencia: "Sugerencia" }, lines: ["Tipo", "Soliva", "Windows", "Idioma", "Parte", "Error"]
+};
+
+const $ = id => document.getElementById(id);
+document.documentElement.lang = EN ? "en" : "es";
+document.title = "Soliva · " + T.title;
+for (const [id, key] of [["t_title","title"],["t_sub","sub"],["t_type","type"],["t_area","area"],["t_errmsg","errmsg"],["t_opt","opt"],["t_check","check"],["t_preview","preview"]]) $(id).textContent = T[key];
+$("t_warn").innerHTML = T.warn; $("t_privacy").innerHTML = T.privacy;
+$("b_error").textContent = T.error; $("b_sug").textContent = T.sug; $("send").textContent = T.send; $("copy").textContent = T.copy;
+for (const a of T.areas) { const o = document.createElement("option"); o.textContent = a; $("area").appendChild(o); }
+
+// Quita lo que parezca un dato personal aunque se escriba sin querer: correos, rutas de usuario y números largos.
+function scrub(s) {
+  return s.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[correo]")
+          .replace(/[A-Za-z]:\\Users\\[^\\\s]+/gi, "%USERPROFILE%")
+          .replace(/\b\d{8}[A-Za-z]\b/g, "[documento]")
+          .replace(/\b(?:\d[ -]?){12,19}\b/g, "[número]");
+}
+
+function text() {
+  const L = T.lines, out = [L[0] + ": " + T.kindLabel[kind]];
+  if (info.v) out.push(L[1] + ": " + info.v);
+  if (info.w) { const [maj, b] = info.w.split("."); out.push(L[2] + ": " + maj + (b ? " (" + b + ")" : "")); }
+  if (info.l) out.push(L[3] + ": " + info.l);
+  if (kind === "error") {
+    out.push(L[4] + ": " + $("area").value);
+    const e = scrub($("errmsg").value.trim()); if (e) out.push(L[5] + ": " + e);
+  }
+  out.push("", scrub($("desc").value.trim()));
+  return out.join("\n");
+}
+
+function render() {
+  $("b_error").classList.toggle("on", kind === "error");
+  $("b_sug").classList.toggle("on", kind === "sugerencia");
+  $("errfields").style.display = kind === "error" ? "" : "none";
+  $("t_desc").textContent = T.desc;
+  $("desc").placeholder = kind === "error" ? T.desc_e : T.desc_s;
+  $("preview").textContent = text();
+}
+
+function sentToday() {
+  try { const d = JSON.parse(localStorage.getItem("soliva_envios") || "{}"); return d.day === new Date().toDateString() ? d.n : 0; } catch { return 0; }
+}
+function markSent() {
+  try { localStorage.setItem("soliva_envios", JSON.stringify({ day: new Date().toDateString(), n: sentToday() + 1 })); } catch {}
+}
+function say(t, cls) { $("msg").textContent = t; $("msg").className = "msg " + (cls || ""); }
+
+$("b_error").onclick = () => { kind = "error"; render(); };
+$("b_sug").onclick = () => { kind = "sugerencia"; render(); };
+for (const id of ["area", "errmsg", "desc"]) $(id).addEventListener("input", render);
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(text()); say(T.copied, "ok"); } catch { say(""); } };
+$("send").onclick = async () => {
+  if (!$("desc").value.trim()) return say(T.needdesc, "err");
+  if (!$("nopersonal").checked) return say(T.needcheck, "err");
+  if (WEB3FORMS_KEY.startsWith("PON_AQUI")) return say(T.nokey, "err");
+  if (sentToday() >= MAX_PER_DAY) return say(T.limit, "err");
+  $("send").disabled = true; say(T.sending);
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "Soliva · " + T.kindLabel[kind] + (info.v ? " · " + info.v : ""), from_name: "Formulario de Soliva", message: text(), botcheck: $("botcheck").checked })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.success !== false) { markSent(); say(T.ok, "ok"); $("desc").value = ""; $("errmsg").value = ""; $("nopersonal").checked = false; render(); }
+    else say(T.fail, "err");
+  } catch { say(T.fail, "err"); }
+  $("send").disabled = false;
+};
+render();
+</script>
+</body>
+</html>

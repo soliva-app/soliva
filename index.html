@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soliva</title>
+<style>
+  :root[data-theme=light]{color-scheme:light} :root[data-theme=dark]{color-scheme:dark}
+  :root { color-scheme: light dark; --fg:#1c1c1e; --sub:#6e6e73; --bg:#f5f5f7; --card:#ffffff; --line:#e3e3e8; --acc:#0a7aff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f2f2f7; --sub:#a1a1a6; --bg:#1c1c1e; --card:#2c2c2e; --line:#3a3a3c; --acc:#409cff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 21px; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { color: var(--fg); }
+  .sub { color: var(--sub); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
+  .tldr li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--sub); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; }
+  td:first-child { font-weight: 600; width: 22%; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:20px; background:rgba(52,199,89,.16); color:#1f8f43; font-weight:600; white-space:nowrap; }
+  .tag.out { background:rgba(10,122,255,.14); color:var(--acc); }
+  @media (prefers-color-scheme: dark) { .tag { color:#4cd964; } }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; background: rgba(127,127,127,.14); padding: 1px 5px; border-radius: 5px; }
+  a { color: var(--acc); }
+  nav a { margin-right: 14px; }
+  .note { color: var(--sub); font-size: 13.5px; }
+  details summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>Soliva</h1>
+<p class="sub">Barra superior, Dock, widgets y buscador para Windows · Top bar, Dock, widgets and search for Windows</p>
+<div class="card">
+<p><b>Español</b>: <a href="privacidad.html">Privacidad y condiciones de uso</a> · <a href="informe.html#l=es">Informar de un error o enviar una sugerencia</a></p>
+<p><b>English</b>: <a href="privacy.html">Privacy and terms of use</a> · <a href="informe.html#l=en">Report a bug or send a suggestion</a></p>
+</div>
+<p class="note">Contacto / Contact: <a href="mailto:solivasoporte@outlook.es">solivasoporte@outlook.es</a></p>
+</main>
+</body>
+</html>
